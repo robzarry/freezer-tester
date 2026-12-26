@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Boat freezer troubleshooter</title>
+<meta name="claude:search" content="A diagnostic tool for 12 and 24 volt boat freezers with Danfoss or Secop BD compressors. Enter symptoms, LED flashes, voltages, temperatures and frost pattern to get ranked likely causes, the evidence for each, and the next test. Shows a refrigeration circuit diagram with the suspect part highlighted. Also a fridge fault finder or marine refrigeration checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2226);--ink:light-dark(#0c2a30,#e9f6f7);--soft:light-dark(#4a666b,#a5c0c4);--top:light-dark(#bfe6ec,#12444d);--line:light-dark(#b4c9cc,#35565c);--field:light-dark(#fff,#143138);--hot:light-dark(#c93412,#ff8a68);--hotbg:light-dark(#ffe3da,#5a2415);--part:light-dark(#fff,#0d2f36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:20px 0 90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:72px}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1120px)/2))}
+.top{background:var(--top)}
+.two{display:grid;gap:28px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 20px}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:6px 0 14px;padding-left:22px}li{margin:5px 0;max-width:66ch}
+.soft{color:var(--soft)}
+svg{display:block;width:100%;max-width:520px;margin:auto}
+svg text{font-size:15px;font-weight:600;fill:var(--ink)}
+.p{fill:var(--part);stroke:var(--ink);stroke-width:2.5}
+.l{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.w{stroke-width:2.5}
+.sus .p{fill:var(--hotbg);stroke:var(--hot);stroke-width:5}.sus .l{stroke:var(--hot);stroke-width:7}
+.sus text{fill:var(--hot)}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 28px;padding:0}
+legend{font-size:20px;font-weight:700;padding:0 12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;padding-top:12px}
+label{font-weight:600;display:block}label small,.hint{display:block;font-weight:400;font-size:14px;color:var(--soft);line-height:1.4;margin:2px 0 6px}
+.grid>div{display:flex;flex-direction:column}.grid label{flex:1}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);padding:8px 12px;width:100%}
+button{width:auto;font-weight:600;cursor:pointer;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.other{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-weight:600}
+.safe{background:var(--hotbg)}
+#bar{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:12px max(16px,calc((100vw - 1120px)/2));text-decoration:none;font-weight:600;display:block}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}}
+</style></head><body>
+<header class="band top" id="result"><div class="two">
+<div><h1>Boat freezer troubleshooter</h1><div id="lead" aria-live="polite"></div></div>
+<svg viewBox="0 0 400 335" role="img" aria-label="Freezer circuit. The suspect part is outlined.">
+<g data-p="box"><rect class="p" x="12" y="12" width="178" height="165" rx="8"/><text x="24" y="165">Freezer box</text></g>
+<g data-p="evap"><rect class="p" x="34" y="34" width="112" height="84" rx="4"/><path class="l" d="M146 52H54V70H126V88H54V104H146" style="stroke-width:3"/><text x="24" y="143">Evaporator plate</text></g>
+<g data-p="cap"><path class="l w" d="M262 52H232q-6-14-12 0t-12 0H146"/><text x="194" y="34">Cap tube</text></g>
+<g data-p="cond"><rect class="p" x="262" y="40" width="126" height="92" rx="4"/><path class="l" style="stroke-width:3" d="M275 52V98M290 52V98M305 52V98"/><circle class="p" cx="350" cy="75" r="23"/><path class="l" style="stroke-width:3" d="M350 58V92M333 75H367"/><text x="272" y="122">Condenser</text></g>
+<path class="l" d="M146 104H214V205H290V232M350 132V232"/>
+<path class="l w" d="M88 285H128M226 285H262"/>
+<g data-p="wire"><path class="l w" d="M88 270H128"/><text x="82" y="325">Wiring</text></g>
+<g data-p="batt"><rect class="p" x="12" y="248" width="76" height="54" rx="4"/><path class="l w" d="M26 248v-8M72 248v-8"/><text x="20" y="281">Battery</text></g>
+<g data-p="ctrl"><rect class="p" x="128" y="248" width="98" height="54" rx="4"/><text x="140" y="281">Controller</text></g>
+<g data-p="stat"><path class="l w" d="M165 248V177"/><circle class="p" cx="165" cy="212" r="11"/><text x="66" y="217">Thermostat</text></g>
+<g data-p="comp"><rect class="p" x="262" y="232" width="126" height="76" rx="34"/><text x="282" y="276">Compressor</text></g>
+</svg></div></header>
+
+<main class="band"><form id="f">
+<p class="soft">Fill in what you know. Leave the rest blank; the result updates as you go and says which reading would help most.</p>
+<div id="fields"></div>
+<div class="row"><button type="button" id="copy">Copy report</button><button type="button" id="ex">Load an example</button><button type="button" id="clear">Clear all</button><span id="msg" role="status"></span></div>
+</form></main>
+
+<section class="band safe"><h2>Before you open anything up</h2><ul>
+<li>Switch the freezer off at the breaker before moving any wire. Measure voltage with insulated probes; a short across a boat battery can start a fire.</li>
+<li>Do not open the refrigerant circuit or add refrigerant yourself. Read the label first: R290 and R600a are flammable.</li>
+<li>Never chip ice off the evaporator. A punctured plate usually ends the system.</li>
+<li>Judge the food separately. Discard perishables that have been above 4 °C (40 °F) for more than two hours.</li></ul></section>
+
+<section class="band"><h2>What the controller's LED is telling you</h2>
+<p>An LED wired between + and D (or D/I) flashes a count, pauses, and repeats about every 4 seconds. No LED fitted? A 10 mA LED can be added there.</p>
+<table><thead><tr><th>Flashes</th><th>Fault</th><th>Look at</th></tr></thead><tbody id="codes"></tbody></table>
+<p class="soft" style="margin-top:20px">Fault codes, voltage limits and restart timings come from Secop's BD controller manual (07-2016) for 101N0212, 0340, 0390, 0420, 0510 and 0650. Older controllers share the approach but may differ in detail, so check your own label. The ranking of causes is a rule of thumb, not a manufacturer's procedure.</p></section>
+<a id="bar" href="#result"></a>
+
+<script>
+const F=[
+["What it does",[
+ ["run","Compressor","Listen, or feel for vibration, with the thermostat at its coldest.",{never:"Never starts",short:"Tries, then stops within a minute or so",always:"Runs almost constantly",cycles:"Cycles on and off normally"}],
+ ["pat","When does it happen?","",{steady:"All the time",hot:"Mostly on hot days",night:"Mostly at night or on low batteries",defrost:"Fine after a defrost or long rest, then fades"}],
+ ["led","LED flashes","Count flashes between pauses.",{none:"LED fitted, no flashes",1:"1 flash",2:"2 flashes",3:"3 flashes",4:"4 flashes",5:"5 flashes",6:"6 flashes",7:"7 flashes"}]]],
+["Power",[
+ ["sys","System voltage","",{12:"12 V",24:"24 V"}],
+ ["vb","Battery voltage","At the battery posts, while the compressor runs or tries to start.","n"],
+ ["vc","Controller voltage","At the controller's + and − terminals, at the same moment.","n"],
+ ["cut","Cut-out setting, if known","Blank uses the factory default: 10.4 V, or 22.8 V on 24 V.","n"],
+ ["cur","Current while running","Compared with the maker's figure for your unit.",{low:"Well below",ok:"About right",high:"Well above"}]]],
+["Heat rejection",[
+ ["fan","Condenser fan or water pump","While the compressor runs.",{yes:"Running",no:"Not running",na:"Has neither (keel-cooled or static)"}],
+ ["air","Condenser condition","",{clean:"Clean, space ventilated",dirty:"Dusty, blocked or stuffy",hot:"Too hot to keep a hand near"}]]],
+["Cold side",[
+ ["unit","Temperature unit","",{C:"°C",F:"°F"}],
+ ["set","Target box temperature","Freezers are usually around −18 °C (0 °F).","n"],
+ ["box","Actual box temperature","Leave the thermometer in for an hour.","n"],
+ ["plate","Evaporator plate temperature","Probe taped to the plate after 30 minutes of running.","n"],
+ ["frost","Frost on the plate","After it has run for an hour.",{full:"Even, all over",part:"Only a patch near the inlet",none:"None",thick:"Thick ice, over 6 mm (¼ in)"}],
+ ["seal","Lid, seal and drain","Shut the lid on a strip of paper; it should grip all round.",{good:"Grips, drain plugged",bad:"Slips, gaps or open drain"}]]],
+["Thermostat",[
+ ["ts","Type","Look at what connects to T on the controller.",{mech:"Mechanical knob with a thin capillary",ntc:"Electronic sensor or digital display"}],
+ ["link","Jumper test","Mechanical type only. Power off, take the thermostat wires off C and T, join C to T with a short wire, power on.",{runs:"Compressor starts",dead:"Still nothing"}]]]];
+const CODES=[[1,"Voltage failure","Batteries, wiring, cut-out setting"],[2,"Fan failure","Fan wiring, seized or shorted fan"],[3,"Motor failure","Compressor, its three-pin plug, controller"],[4,"Speed failure","Overload: hot condenser, high pressure"],[5,"Thermal failure","Controller over 110 °C: ventilation"],[6,"Temperature sensor failure","Sensor or its wiring (newer units)"],[7,"Communication error","Display or data cable (newer units)"]];
+
+// Each cause: name, part of the drawing, evidence [test, weight, words], what to do next.
+const CAUSES=[
+{n:"No power reaching the controller",p:"wire",r:[
+ [d=>d.vc!=null&&d.vc<d.sys*.5,9,"The controller has little or no voltage"],
+ [d=>d.run=="never"&&d.vc==null,2,"The compressor never starts"],
+ [d=>d.run=="never"&&d.led=="none",1,"No fault flashes"],
+ [d=>d.vc>=d.sys*.5,-9,"The controller does have voltage"],[d=>+d.led>0,-6,"The LED is flashing, so the controller is powered"],[d=>d.run&&d.run!="never",-6,"The compressor does run"]],
+ s:["Check the breaker and the inline fuse (Secop specifies 15 A at 12 V, 7.5 A at 24 V, slow blow).","Measure from the battery towards the controller. The fault is just before the point where voltage disappears.","Check the negative side too."]},
+{n:"Voltage lost in the wiring",p:"wire",r:[
+ [d=>d.drop>d.sys*.03,6,d=>`${d.drop.toFixed(1)} V is lost between battery and controller`],
+ [d=>d.led==1&&d.drop==null,4,"One flash means the controller saw low voltage"],[d=>d.led==1&&d.drop>d.sys*.03,3,"One flash confirms a low-voltage stop"],
+ [d=>d.run=="short"&&d.drop==null,2,"Starting then stopping is typical of voltage sag"],[d=>d.pat=="night",1,"Worse on low batteries"],
+ [d=>d.drop!=null&&d.drop<=d.sys*.03,-7,"Little voltage is lost in the wiring"],[d=>d.vc<d.sys*.5,-9,"The supply is missing, not just low"]],
+ s:["Clean and tighten every connection: battery posts, breaker, fuse holder, bus bar, controller spades. Warm ones are suspect.","Measure across each connection while the compressor tries to start. More than about 0.1 V across one joint is a bad joint.","Check cable size. For 12 V, Secop's maximum length from battery to controller is 2.5 m of 2.5 mm² (12 AWG), 4 m of 4 mm², 6 m of 6 mm² or 10 m of 10 mm²."]},
+{n:"Weak or discharged batteries",p:"batt",r:[
+ [d=>d.vb!=null&&d.vb<=d.cut+.8,6,d=>`The battery is only ${d.vb} V under load, near the ${d.cut} V cut-out`],
+ [d=>d.led==1&&d.vb==null,3,"One flash means the controller saw low voltage"],[d=>d.led==1&&d.vb<=d.cut+.8,3,"One flash confirms a low-voltage stop"],
+ [d=>d.pat=="night",3,"Worse at night or on low batteries"],[d=>d.run=="short"&&d.vb==null,1,"It starts then stops"],
+ [d=>d.vb>d.cut+.8,-6,"The battery holds up under load"]],
+ s:["Charge fully, rest a few hours, then load-test each battery on its own.","After a low-voltage stop the controller waits for voltage to recover (11.7 V by default on 12 V), so it may stay off for a long time.","Do not just lower the cut-out: it hides the problem and shortens battery life."]},
+{n:"Thermostat not calling for cold",p:"stat",r:[
+ [d=>d.ts!="ntc"&&d.link=="runs",9,"The compressor starts when the thermostat is bypassed"],
+ [d=>d.led==6,9,"Six flashes means a temperature sensor fault"],
+ [d=>d.run=="never"&&d.led=="none"&&d.link!="dead",3,"It is not starting and reports no fault"],
+ [d=>d.run=="cycles"&&d.warm>3&&d.plate==null,3,"It cycles off while the box is still too warm"],
+ [d=>d.run=="cycles"&&d.warm>3&&d.plate!=null&&!(d.gap>=10),2,"It cycles off while the box is still too warm"],
+ [d=>d.ts!="ntc"&&d.link=="dead",-9,"Bypassing the thermostat changed nothing"],[d=>d.run=="always",-6,"The compressor is already being told to run"],[d=>d.vc<d.sys*.5,-6,"The controller has no supply"],[d=>+d.led>0&&d.led<6,-3,"The controller reports a different fault"]],
+ s:["Mechanical: confirm with the jumper test, check the capillary is not kinked and still touches the plate, then replace the thermostat.","Electronic: check the sensor plug for corrosion and the lead for damage. Do not jumper it; the controller reads that as a failed sensor.","Remove the jumper afterwards. With it fitted the compressor never switches off."]},
+{n:"Condenser cannot shed heat",p:"cond",r:[
+ [d=>d.fan=="no",6,"The fan or pump is not running"],[d=>d.led==2,8,"Two flashes means a fan fault"],[d=>d.led==5,6,"Five flashes means the controller overheated"],[d=>d.led==4,3,"Four flashes means the motor was overloaded"],
+ [d=>d.air=="dirty",4,"The condenser is dirty or short of air"],[d=>d.air=="hot",4,"The condenser is very hot"],[d=>d.pat=="hot",3,"It is worse on hot days"],[d=>d.cur=="high",2,"Current is above normal"],
+ [d=>d.air=="clean"&&d.fan!="no",-3,"The condenser is clean and ventilated"],[d=>d.cur=="low",-2,"Current is low; a hot condenser raises it"]],
+ s:["Brush or vacuum the condenser fins and give the space an air inlet and outlet.","Fan: feed it 12 V directly. If it spins, check the controller's F and + terminals; if not, replace it. It must be a 12 V fan even on 24 V boats, and no more than 5 W.","Water-cooled: check pump, strainer and flow overboard.","Aim a household fan at the condenser for an hour. A clear improvement confirms it."]},
+{n:"Compressor or controller fault",p:"comp",r:[
+ [d=>d.led==3,6,"Three flashes means the motor failed to start"],[d=>d.led==4,4,"Four flashes means the motor could not hold speed"],
+ [d=>d.ts!="ntc"&&d.link=="dead"&&d.vc>d.cut+.3,6,"Good voltage and a bypassed thermostat, yet no start"],
+ [d=>d.link=="dead"&&d.vc==null&&d.ts!="ntc",2,"Bypassing the thermostat did not start it"],
+ [d=>d.run=="always"||d.run=="cycles",-6,"The compressor runs"],[d=>d.led==1,-3,"The controller blames the supply voltage"],[d=>d.vc<d.sys*.5,-6,"The controller has no supply"]],
+ s:["Leave it off for 30 minutes so pressures equalise, then retry. If it now starts, high pressure is stopping it: check condenser cooling first.","Power off, unplug the controller from the compressor and measure between each pair of the three pins. All three readings should be low and nearly equal, with no continuity to the case.","Pins good: try a known-good controller before condemning the compressor. Pins bad: the compressor is finished."]},
+{n:"Low refrigerant",p:"evap",r:[
+ [d=>d.frost=="part",5,"Frost only near the inlet"],[d=>d.frost=="none"&&(d.run=="always"||d.run=="cycles"),4,"It runs but makes no frost"],
+ [d=>d.cur=="low",3,"Current is below normal"],[d=>d.run=="always"&&d.warm>3,2,"It runs constantly and the box stays warm"],[d=>d.gap<5&&d.warm>3&&d.run!="never",3,"The plate is barely colder than the box"],
+ [d=>d.frost=="full",-6,"Even frost suggests a healthy charge"],[d=>d.pat=="defrost",-3,"It recovers after a rest; a leak does not"],[d=>d.run=="never"||d.run=="short",-6,"The compressor is not running long enough to judge"]],
+ s:["Look for oily residue at joints, valves and quick-connect couplings, and brush on soapy water. Oil marks a leak.","Then call a refrigeration technician. The leak must be fixed and the system evacuated and recharged by weight.","Topping up without finding the leak rarely lasts, and overcharging also stops it cooling."]},
+{n:"Moisture or blockage in the capillary tube",p:"cap",r:[
+ [d=>d.pat=="defrost",6,"It works after a defrost or rest, then fades"],[d=>d.frost=="part",2,"Frost only near the inlet"],[d=>d.frost=="none"&&d.run=="always",2,"It runs but makes no frost"],[d=>d.cur=="low",1,"Current is below normal"],
+ [d=>d.frost=="full",-4,"The plate is frosting evenly"],[d=>d.frost=="thick",-2,"Thick ice explains the fading on its own"],[d=>d.run=="never"||d.run=="short",-6,"The compressor is not running long enough to judge"]],
+ s:["When cooling fades, warm the point where the thin tube enters the plate with a cloth soaked in warm water. A hiss and returning frost means ice was blocking it.","The cure is a new filter-drier and a full evacuation, which is a technician's job."]},
+{n:"Too much ice on the plate",p:"evap",r:[
+ [d=>d.frost=="thick",6,"Thick ice insulates the plate"],[d=>d.frost=="thick"&&d.pat=="defrost",3,"It improves after a defrost"],[d=>d.frost=="thick"&&d.gap>=10,2,"The plate is cold but the box is not"],
+ [d=>d.frost&&d.frost!="thick",-9,"The ice is not thick"]],
+ s:["Switch off, empty it, and defrost with bowls of warm water. No sharp tools or heat guns.","Fix the source of the damp air: lid seal, open drain, frequent opening."]},
+{n:"Heat leaking into the box",p:"box",r:[
+ [d=>d.seal=="bad",6,"The seal or drain leaks"],[d=>d.gap>=10&&d.warm>3,4,"The plate is cold but the box is not"],[d=>d.frost=="full"&&d.warm>3,3,"The plate frosts evenly, yet the box is warm"],[d=>d.run=="always"&&d.frost=="full",2,"It cools properly but never catches up"],[d=>d.pat=="hot",1,"It is worse on hot days"],
+ [d=>d.seal=="good",-3,"The seal and drain look good"],[d=>d.run=="never"||d.run=="short",-6,"The compressor is not running properly"],[d=>d.frost=="none"||d.frost=="part",-3,"The plate itself is not cooling fully"]],
+ s:["Replace or re-seat the lid seal and plug the drain.","Leave the box closed and empty for 24 hours, then compare. If it copes, the load was too warm or too large.","Feel the outside of the box for cold or damp spots. They mark wet insulation, common in older boats."]},
+{n:"Display or data cable fault",p:"ctrl",r:[[d=>d.led==7,9,"Seven flashes means the controller lost its display"]],s:["Reseat and inspect the cable between display and controller.","Losing communication can switch the unit off, depending on how the maker set it up."]}];
+
+const num=v=>{if(v==null||String(v).trim()==="")return null;const n=Number(String(v).replace(",",".").replace(/[−–]/g,"-"));return Number.isFinite(n)?n:null};
+function diagnose(s){
+ const d={...s,sys:+(s.sys||12)};for(const k of["vb","vc","cut","set","box","plate"])d[k]=num(s[k]);
+ // Comparisons with a missing reading must be false, so gaps become undefined rather than null.
+ for(const k of["vb","vc"])if(d[k]==null)d[k]=undefined;
+ if(d.ts=="ntc")d.link=undefined;
+ d.cut=d.cut??(d.sys==24?22.8:10.4);
+ const k=s.unit=="F"?5/9:1;
+ d.drop=d.vb!=null&&d.vc!=null?d.vb-d.vc:undefined;
+ d.warm=d.box!=null&&d.set!=null?(d.box-d.set)*k:undefined;
+ d.gap=d.box!=null&&d.plate!=null?(d.box-d.plate)*k:undefined;
+ const out=CAUSES.map(c=>{const yes=[],no=[];let score=0;for(const[t,w,m]of c.r)if(t(d)){score+=w;(w>0?yes:no).push(typeof m=="function"?m(d):m)}return{...c,score,yes,no}}).filter(c=>c.score>=2).sort((a,b)=>b.score-a.score);
+ const warn=[];
+ if(d.drop<-.2)warn.push("The controller reads higher than the battery. Take both readings again at the same moment.");
+ if(d.sys==12&&(d.vb>17||d.vc>17))warn.push("That voltage is too high for a 12 V system. Check the system voltage you chose.");
+ if(d.sys==24&&d.vb>5&&d.vb<17)warn.push("That voltage looks like a 12 V system. Check the system voltage you chose.");
+ if(s.link&&s.ts=="ntc")warn.push("The jumper test does not apply to electronic sensors, so it is ignored.");
+ return{list:out,warn,next:next(d)};
+}
+function next(d){
+ if(!d.run)return"whether the compressor runs with the thermostat at its coldest";
+ const stop=d.run=="never"||d.run=="short";
+ const q=stop?[["vc","the voltage at the controller while it tries to start"],["vb","the battery voltage at the same moment"],["led","the number of LED flashes"],["ts","the thermostat type"],["link","the jumper test between C and T"],["fan","whether the fan or pump runs"]]:[["frost","the frost pattern after an hour of running"],["box","the actual box temperature"],["set","the target temperature"],["plate","the plate temperature after 30 minutes"],["fan","whether the fan or pump runs"],["air","the condition of the condenser"],["seal","the lid seal paper test"],["cur","the running current"]];
+ for(const[k,t]of q)if((d[k]==null||d[k]==="")&&!(k=="link"&&d.ts=="ntc"))return t;
+ return null;
+}
+{
+const $=i=>document.getElementById(i),KEY="freezer-troubleshooter",ids=F.flatMap(g=>g[1].map(f=>f[0]));
+$("fields").innerHTML=F.map(([t,fs])=>`<fieldset><legend>${t}</legend><div class="grid">${fs.map(([id,l,h,o])=>`<div><label for="${id}">${l}<small>${h}</small></label>${o=="n"?`<input id="${id}" inputmode="text" autocomplete="off">`:`<select id="${id}">${id=="sys"||id=="unit"?"":`<option value="">Not checked</option>`}${Object.entries(o).map(([v,x])=>`<option value="${v}">${x}</option>`).join("")}</select>`}</div>`).join("")}</div></fieldset>`).join("");
+$("codes").innerHTML=CODES.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const read=()=>Object.fromEntries(ids.map(i=>[i,$(i).value]));
+const put=s=>ids.forEach(i=>$(i).value=s?.[i]??(i=="sys"?"12":i=="unit"?"C":""));
+const word=c=>c.score>=8?"Strong match":c.score>=5?"Likely":"Possible";
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+const body=c=>`${c.yes.length?`<b>Why</b><ul>${li(c.yes)}</ul>`:""}${c.no.length?`<b>Against it</b><ul>${li(c.no)}</ul>`:""}<b>What to do</b><ol>${li(c.s)}</ol>`;
+let unit="C";
+function draw(){
+ const s=read(),{list,warn,next:n}=diagnose(s),top=list[0];
+ const tip=n&&!(top?.score>=8)?`<p><b>Most useful next reading:</b> ${n}.</p>`:"";
+ const bad=ids.filter(i=>$(i).tagName=="INPUT"&&$(i).value.trim()&&num($(i).value)==null);
+ ids.forEach(i=>$(i).setAttribute("aria-invalid",bad.includes(i)));
+ if(bad.length)warn.push("Some readings are not numbers and are ignored: "+bad.map(i=>$(i).labels[0].firstChild.textContent).join(", ")+".");
+ $("lead").innerHTML=warn.map(w=>`<p><b>Check:</b> ${w}</p>`).join("")+(top?`<h2>${top.n}</h2><p>${word(top)} on what you have entered.</p>${tip}${body(top)}${list.slice(1,4).map(c=>`<details class="other"><summary>${c.n} <span class="soft">${word(c)}</span></summary>${body(c)}</details>`).join("")}`:`<h2>${s.run?"Nothing points to a fault yet":"Start with the compressor"}</h2><p>${s.run?"Add more readings below.":"Turn the thermostat to its coldest and listen. If it never starts or cuts out, suspect power. If it runs but the box stays warm, suspect cooling."}</p>${tip}`);
+ document.querySelectorAll("[data-p]").forEach(g=>g.classList.toggle("sus",g.dataset.p==top?.p));
+ $("bar").textContent=top?`${word(top)}: ${top.n}`:"No diagnosis yet";
+ try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+}
+const say=t=>{$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",4000)};
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("f").addEventListener("input",e=>{
+ if(e.target.id=="unit"){const to=$("unit").value;if(to!=unit)for(const i of["set","box","plate"]){const v=num($(i).value);if(v!=null)$(i).value=Math.round((to=="F"?v*9/5+32:(v-32)*5/9)*10)/10}unit=to}
+ draw();
+});
+let undo=null;
+const swap=(s,t)=>{undo=read();put(s);unit=$("unit").value;draw();say(t)};
+$("ex").onclick=()=>swap({run:"short",led:"1",sys:"12",vb:"12.4",vc:"10.3",pat:"night",unit:"C"},"Example readings loaded, not yours.");
+$("clear").onclick=()=>{if($("clear").textContent=="Undo clear"){put(undo);unit=$("unit").value;$("clear").textContent="Clear all";draw()}else{swap({},"Cleared.");$("clear").textContent="Undo clear";setTimeout(()=>$("clear").textContent="Clear all",8000)}};
+$("copy").onclick=async()=>{
+ const s=read(),r=diagnose(s);
+ const t=["Boat freezer report, "+new Date().toLocaleString(),"",...F.flatMap(g=>g[1]).filter(f=>s[f[0]]).map(([i,l,,o])=>`${l}: ${o=="n"?s[i]:o[s[i]]}`),"","Likely causes:",...(r.list.length?r.list.slice(0,4).map(c=>`- ${c.n} (${word(c).toLowerCase()}): ${c.yes.join("; ")}`):["- none yet"])].join("\n");
+ try{await navigator.clipboard.writeText(t);say("Report copied.")}catch{say("This browser blocked copying.")}
+};
+const start=s=>{let saved=s;if(!saved||!Object.keys(saved).length)try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}put(saved||{});unit=$("unit").value;draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>read());h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>

@@ -1,0 +1,9 @@
+reference/
+.pio/
+.claude/
+.DS_Store
+*.kicad_prl
+*-backups/
+__pycache__/
+*.lck
+fp-info-cache
