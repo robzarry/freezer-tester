@@ -12,7 +12,7 @@ It starts and draws correctly on an ESP32-2432S028R (tested 25 December 2026, `c
 - Resistors: 1 × 4.7 kΩ ½ W, 2 × 100 kΩ 1%, 2 × 10 kΩ 1% (dividers), 3 × 10 kΩ (optocoupler, probe, A2)
 - 4 × 0.1 µF capacitors
 - 10 kΩ NTC probe, beta 3950 (change `beta` in `src/logic.h` for another type)
-- 5 × 1 A inline fuses (one near the clip in every lead), insulated clips, 1.25 mm 4-pin plug leads
+- 5 × 1 A inline fuses (one near the clip in every lead), insulated clips, 1.25 mm 4-pin plug leads. See [LEADS.md](LEADS.md) for exact parts
 
 ## Wiring
 

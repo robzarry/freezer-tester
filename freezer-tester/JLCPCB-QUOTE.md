@@ -49,6 +49,7 @@ It should match 9 kinds of part, 20 pieces per board:
 
 - **Do not accept substitutes** for U1, U2, D1, R7 or R8 without checking them first.
 - A warning that J1, J2 and J3 are missing is expected. You solder those.
+- The clip leads and temperature probe are not in this quote. See [LEADS.md](LEADS.md).
 - In the placement preview, check U1, U2 and D1 as described in [pcb/README.md](pcb/README.md). Their rotation has not been tried with JLCPCB.
 
 ## 3. Case

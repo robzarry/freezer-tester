@@ -27,6 +27,8 @@ J1, J2 and J3 are not in the parts list, so JLCPCB may warn about them. They are
 | | 5 × 1 A inline fuses, one near the clip in each lead: BAT+, CTL+, D, CTL−, BAT− |
 | | 10 kΩ NTC probe, B3950 |
 
+For exact parts and how to wire them, see [LEADS.md](../LEADS.md).
+
 ## Cable to the display
 
 | J1 | Display |
