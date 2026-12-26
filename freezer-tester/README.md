@@ -12,7 +12,7 @@ It starts and draws correctly on an ESP32-2432S028R (tested 25 December 2026, `c
 - Resistors: 1 × 4.7 kΩ ½ W, 2 × 100 kΩ 1%, 2 × 10 kΩ 1% (dividers), 3 × 10 kΩ (optocoupler, probe, A2)
 - 4 × 0.1 µF capacitors
 - 10 kΩ NTC probe, beta 3950 (change `beta` in `src/logic.h` for another type)
-- 3 × 1 A inline fuses, insulated clips, 1.25 mm 4-pin plug leads
+- 5 × 1 A inline fuses (one near the clip in every lead), insulated clips, 1.25 mm 4-pin plug leads
 
 ## Wiring
 
@@ -25,7 +25,7 @@ Switch the freezer off at the breaker before connecting anything. Go by the pin 
 | From | To |
 |---|---|
 | Controller + | fuse, 4.7 kΩ, PC817 pin 1 |
-| Controller D | PC817 pin 2 |
+| Controller D | fuse, PC817 pin 2 |
 | 1N4148 | across pins 1 and 2, stripe to pin 1 |
 | PC817 pin 3 | ESP32 GND |
 | PC817 pin 4 | GPIO 35, and through 10 kΩ to 3.3 V |
@@ -38,12 +38,14 @@ Disconnect any fault LED already fitted between + and D while testing.
 |---|---|
 | A0 | battery +, through a fuse and 100 kΩ; 10 kΩ from A0 to GND |
 | A1 | controller +, through the fuse above and 100 kΩ; 10 kΩ from A1 to GND |
-| A2 | controller −, through 10 kΩ |
+| A2 | controller −, through a fuse and 10 kΩ |
 | A3 | NTC to GND; 10 kΩ from A3 to 3.3 V |
 
-Put 0.1 µF from each input to GND. Clip the tool's GND to **battery negative**, through the third fuse, and connect that clip first. Do not join controller − to the tool's GND.
+Put 0.1 µF from each input to GND. Clip the tool's GND to **battery negative**, through its own fuse, and connect that clip first. **All five leads need a 1 A fuse near the clip**, so that a damaged lead cannot draw more than that from the boat's battery. Do not join controller − to the tool's GND.
 
 Run it from a USB power bank. If you connect a laptop, run the laptop on its battery, not a charger. Leave terminals C, P and T alone.
+
+Do not use it where there may be petrol or propane vapour, or beside a battery that is giving off gas. If it gets wet, disconnect it and stop using it.
 
 ## Load the firmware
 

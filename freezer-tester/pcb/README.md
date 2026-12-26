@@ -24,7 +24,7 @@ J1, J2 and J3 are not in the parts list, so JLCPCB may warn about them. They are
 | J2 | 5-way 3.81 mm pluggable terminal, right-angle header and screw plug (Phoenix MC 1,5/5-G-3.81 or equivalent) |
 | J3 | The same, 2-way |
 | J1 | 5-pin 2.54 mm header |
-| | 1 A inline fuses near the clips in the BAT+, BAT− and CTL+ leads |
+| | 5 × 1 A inline fuses, one near the clip in each lead: BAT+, CTL+, D, CTL−, BAT− |
 | | 10 kΩ NTC probe, B3950 |
 
 ## Cable to the display

@@ -59,7 +59,7 @@ def place(ref, lib, value, fp, lcsc, nets, sx, sy):
         wire_label(x, y, dx, dy, nets[n], ref + n)
 for ref, (lib, val, fp, lcsc, nets, _, (sx, sy)) in P.items(): place(ref, lib, val, fp, lcsc, nets, sx, sy)
 for i, net in enumerate(["+3V3", "GND"]): place(f"#FLG0{i+1}", "power:PWR_FLAG", "PWR_FLAG", "", "", {"1": net}, 35 + i * 20, 100)
-for t, x, y in [("Battery voltage (A0)", 74, 32), ("Controller supply voltage (A1)", 74, 67), ("Controller negative (A2)", 74, 102), ("Temperature probe (A3)", 74, 137), ("Fault flashes from terminal D", 156, 32), ("Analog converter, address 0x48", 156, 84), ("To the display: 3V3, GND and IO27 from CN1, IO22 and IO35 from P3", 170, 138), ("Fit a 1 A inline fuse near the clip in the BAT+, BAT- and CTL+ leads", 30, 24)]:
+for t, x, y in [("Battery voltage (A0)", 74, 32), ("Controller supply voltage (A1)", 74, 67), ("Controller negative (A2)", 74, 102), ("Temperature probe (A3)", 74, 137), ("Fault flashes from terminal D", 156, 32), ("Analog converter, address 0x48", 156, 84), ("To the display: 3V3, GND and IO27 from CN1, IO22 and IO35 from P3", 170, 138), ("Fit a 1 A inline fuse near the clip in all five leads", 30, 24)]:
     body.append(f'(text "{t}" (exclude_from_sim no) (at {x} {y} 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left)) (uuid "{uid("t" + t)}"))')
 out = f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{uid("root")}") (paper "A4") (title_block (title "Freezer tester sensor board") (rev "1") (comment 1 "Danfoss 101N0210 to ESP32-2432S028R")) (lib_symbols {" ".join(dump(s) for s in libs.values())}) {" ".join(body)} (sheet_instances (path "/" (page "1"))))'
 open(sys.argv[1], "w").write(out)

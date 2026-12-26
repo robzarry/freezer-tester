@@ -163,6 +163,6 @@ for s, x in [("BAT+", 10.62), ("CTL+", 14.43), ("D", 18.24), ("CTL-", 22.05), ("
 text("PROBE", 35.5, 12.0, .9)
 for i, s in enumerate(["3V3", "GND", "IO22", "IO27", "IO35"]): text(s, 19.92 + 2.54*i, 69.6, .9, 90)
 text("TO DISPLAY", 25, 73.2); text("FREEZER TESTER", 25, 77); text("rev 1  2026-12", 25, 79.2, .9)
-text("Fuse BAT+, BAT- and CTL+ leads: 1 A", 25, 40, .9, 0, k.B_SilkS); text("CTL- is not BAT-. Do not join them.", 25, 43, .9, 0, k.B_SilkS)
+text("Fuse all 5 clip leads: 1 A each", 25, 40, .9, 0, k.B_SilkS); text("CTL- is not BAT-. Do not join them.", 25, 43, .9, 0, k.B_SilkS)
 k.SaveBoard(OUT, b)   # build.sh fills the ground areas
 print("unrouted:", bad, "| tracks", len(tracks), "vias", len(vias), "| back tracks mm", round(sum(math.hypot(t[4]-t[2], t[5]-t[3]) for t in tracks if t[1]), 1))
